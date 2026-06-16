@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retail AI: Upsell, Cross-sell & Inventory Optimization</title>
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #34495e;
+        --accent-color: #3498db;
+        --bg-color: #f8f9fa;
+        --text-color: #333;
+        --border-color: #e2e8f0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+          Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 0;
+        display: flex;
+      }
+
+      /* Sidebar Navigation */
+      nav {
+        width: 280px;
+        background-color: #fff;
+        border-right: 1px solid var(--border-color);
+        padding: 2rem 1.5rem;
+        position: fixed;
+        height: 100vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+      }
+
+      nav h3 {
+        margin-top: 0;
+        font-size: 1rem;
+        color: var(--secondary-color);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      nav ul li {
+        margin-bottom: 0.75rem;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: var(--primary-color);
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: block;
+        padding: 0.25rem 0;
+        transition: color 0.2s;
+      }
+
+      nav ul li a:hover {
+        color: var(--accent-color);
+      }
+
+      nav .sub-items {
+        padding-left: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      nav .sub-items a {
+        font-weight: 400;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* Main Content */
+      main {
+        margin-left: 280px;
+        padding: 3rem 4rem;
+        max-width: 900px;
+        box-sizing: border-box;
+      }
+
+      .header-block {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+      }
+
+      .header-block h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.8rem;
+        color: var(--primary-color);
+      }
+
+      .header-block p {
+        margin: 0.25rem 0;
+        color: #555;
+      }
+
+      .header-block hr {
+        border: none;
+        border-top: 1px solid var(--border-color);
+        margin: 1.5rem 0;
+      }
+
+      section {
+        margin-bottom: 4rem;
+      }
+
+      section h2 {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 2rem;
+        display: inline-block;
+      }
+
+      .question-block {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+
+      .question {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        color: var(--secondary-color);
+        margin-top: 1.5rem;
+      }
+
+      h4 {
+        font-size: 1rem;
+        color: var(--secondary-color);
+        margin-top: 1.25rem;
+      }
+
+      ul {
+        padding-left: 1.5rem;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+      }
+
+      th,
+      td {
+        padding: 12px 15px;
+        border: 1px solid var(--border-color);
+        text-align: left;
+      }
+
+      th {
+        background-color: #f1f5f9;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      blockquote {
+        margin: 1.5rem 0;
+        padding: 1rem 1.5rem;
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--accent-color);
+        font-style: italic;
+        color: #555;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        nav {
+          width: 240px;
+        }
+        main {
+          margin-left: 240px;
+          padding: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          display: none;
+        }
+        main {
+          margin-left: 0;
+          padding: 1.5rem;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h3>Contents</h3>
+      <ul>
+        <li>
+          <a href="#section-1">1. Pod Structure & Management</a>
+          <div class="sub-items">
+            <a href="#q1">Q1. First two sprints</a>
+            <a href="#q2">Q2. Blocked dependencies</a>
+            <a href="#q3">Q3. Sprint review</a>
+          </div>
+        </li>
+        <li>
+          <a href="#section-2">2. ML Model Engine</a>
+          <div class="sub-items">
+            <a href="#q4">Q4. Model design & signals</a>
+            <a href="#q5">Q5. Accuracy vs. Adoption</a>
+            <a href="#q6">Q6. A/B testing</a>
+          </div>
+        </li>
+        <li>
+          <a href="#section-3">3. Category Knowledge</a>
+          <div class="sub-items">
+            <a href="#q7">Q7. Upsell vs. Cross-sell</a>
+            <a href="#q8">Q8. Model recommending margin</a>
+          </div>
+        </li>
+        <li>
+          <a href="#section-4">4. Sizing the Opportunity</a>
+          <div class="sub-items">
+            <a href="#q9">Q9. Business case</a>
+            <a href="#q10">Q10. Pilot results</a>
+          </div>
+        </li>
+        <li>
+          <a href="#section-5">5. Concept to PRD</a>
+          <div class="sub-items">
+            <a href="#q11">Q11. User story & AC</a>
+            <a href="#q12">Q12. MVP vs Post-MVP</a>
+          </div>
+        </li>
+        <li>
+          <a href="#section-6">6. Inventory Optimization</a>
+          <div class="sub-items">
+            <a href="#q13">Q13. Consignment vs Direct</a>
+            <a href="#q14">Q14. Data required</a>
+            <a href="#q15">Q15. System dependencies</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="header-block">
+        <p>
+          <strong>StatusNeo | Decision Fabric | by Mariam Putkaradze</strong>
+        </p>
+        <h1>Retail AI: Upsell, Cross-sell & Inventory Optimization</h1>
+        <p>Home Improvement Retail</p>
+        <hr />
+        <p><strong>Time-boxed submission:</strong> 4 hours</p>
+      </div>
+
+      <section id="section-1">
+        <h2>SECTION 1: Pod Structure & Management</h2>
+
+        <div class="question-block" id="q1">
+          <div class="question">
+            1. How would you structure the first two sprints, given that
+            discovery is done and you are moving into build?
+          </div>
+          <p>
+            I would use the first two sprints to reduce delivery risk and get a
+            working end-to-end flow in front of users as quickly as possible.
+          </p>
+
+          <h3>Sprint 0: Foundations and risk reduction</h3>
+          <p>
+            The goal of Sprint 0 is to make sure the team can start building
+            without major blockers later.
+          </p>
+          <p>Key activities:</p>
+          <ul>
+            <li>Confirm access to POS, ERP, and SKU master data.</li>
+            <li>Validate data quality and identify any gaps.</li>
+            <li>Define the MVP scope and success metrics.</li>
+            <li>
+              Finalize API contracts between ML, backend, and frontend teams.
+            </li>
+            <li>
+              Create wireframes for the associate recommendation screen and
+              category manager dashboard.
+            </li>
+            <li>
+              Set up development environments, deployment pipelines, and
+              monitoring.
+            </li>
+            <li>
+              Define the recommendation approach and model evaluation metrics.
+            </li>
+          </ul>
+          <p>
+            By the end of Sprint 0, the team should have validated data sources,
+            a clear architecture, agreed interfaces, and a prioritized backlog.
+          </p>
+
+          <h3>Sprint 1: Build the first end-to-end MVP</h3>
+          <p>
+            The goal of Sprint 1 is to build the first working version of the
+            product. In order to keep delivery moving, I would run workstreams
+            in parallel:
+          </p>
+
+          <p><strong>Data Engineer</strong></p>
+          <ul>
+            <li>Build POS and ERP ingestion pipelines.</li>
+            <li>Prepare SKU and transaction datasets for model training.</li>
+          </ul>
+
+          <p><strong>ML Engineers</strong></p>
+          <ul>
+            <li>
+              Develop a baseline recommendation model using historical
+              transaction data and co-purchase patterns.
+            </li>
+            <li>Create the training and evaluation pipeline.</li>
+            <li>Define how recommendation performance will be measured.</li>
+          </ul>
+
+          <p><strong>Backend Engineers</strong></p>
+          <ul>
+            <li>Build recommendation APIs and integration services.</li>
+            <li>
+              Create mocked endpoints where dependencies are not yet available.
+            </li>
+          </ul>
+
+          <p><strong>Frontend Engineer</strong></p>
+          <ul>
+            <li>Build the associate-facing recommendation experience.</li>
+            <li>Build the category manager dashboard.</li>
+            <li>Integrate with backend services.</li>
+          </ul>
+
+          <p><strong>QA / Analyst</strong></p>
+          <ul>
+            <li>Define test cases and validation criteria.</li>
+            <li>
+              Establish baseline metrics for basket size, attach rate, and
+              adoption.
+            </li>
+          </ul>
+
+          <p>
+            Data pipelines and model development begin immediately because they
+            are on the critical path. At the same time, backend and frontend
+            teams can continue building against agreed contracts and mocked
+            responses, which prevents the pod from waiting on data availability.
+          </p>
+          <p>
+            My objective at the end of Sprint 1 would be a working flow where
+            recommendations can be generated, displayed to associates, and
+            measured. Once that feedback loop exists, future sprints can focus
+            on improving model quality, adoption, and business impact.
+          </p>
+          <p>
+            The key principle is to establish the end-to-end learning loop
+            early. In AI products, real user feedback is often more valuable
+            than spending additional time optimizing the model before it reaches
+            users.
+          </p>
+          <p>
+            With more time, I would map the full 8-sprint arc and show how the
+            inventory layer phases in after the upsell engine has run for 6
+            weeks; that dependency matters, and I cover it in Q15.
+          </p>
+        </div>
+
+        <div class="question-block" id="q2">
+          <div class="question">
+            2. The ML engineers and the data engineer are blocked. No POS data
+            access. Day 3 of Sprint 1. What do you do?
+          </div>
+          <p>
+            On Day 3 of Sprint 1, I would treat this as a delivery risk that
+            needs immediate attention, but not as a reason for the team to stop
+            moving.
+          </p>
+          <p>
+            First, I would escalate the issue to the client's data owner, IT
+            lead, and our Delivery Lead to understand exactly what is blocking
+            access and get a clear timeline for resolution. I would also
+            communicate which sprint goals are affected so stakeholders
+            understand the business impact of the delay.
+          </p>
+          <p>
+            At the same time, I would re-prioritize the team's work to focus on
+            activities that do not depend on live POS data. The ML engineers can
+            continue building and testing the recommendation pipeline using
+            sample or synthetic datasets. The Data Engineer can work on
+            ingestion logic, schema validation, and data quality checks. Backend
+            and Frontend engineers can continue developing APIs, integrations,
+            and the associate-facing experience using mocked data and agreed
+            contracts.
+          </p>
+          <p>
+            I would also explore workarounds such as historical data extracts,
+            anonymized samples, or access to a staging environment to begin
+            model development before full production access is granted.
+          </p>
+          <p>
+            Finally, I would document the dependency as a sprint risk and keep
+            stakeholders informed of any impact on timelines. My goal would be
+            to remove the blocker quickly while ensuring the pod continues
+            delivering value and does not lose momentum.
+          </p>
+          <p>
+            The key principle is simple: escalate early, communicate clearly,
+            and keep the team productive while the dependency is being resolved.
+          </p>
+        </div>
+
+        <div class="question-block" id="q3">
+          <div class="question">
+            3. How do you run the sprint review when your primary audience is
+            the Head of Merchandising?
+          </div>
+          <p>
+            I would run the sprint review very differently for a business
+            stakeholder than for a technical team. For engineering teams, a
+            sprint review is mainly a feature demo, for the Head of
+            Merchandising, it is a business update that includes a demo.
+          </p>
+
+          <h3>1. Start with the business objective</h3>
+          <p>
+            I would begin by reconnecting the sprint work to a retail outcome.
+            For example: “This sprint focused on enabling associates to
+            recommend complementary products during checkout conversations. The
+            goal is to improve attach rate and increase average basket size
+            without slowing down the store workflow.” This helps the stakeholder
+            immediately understand why the work matters.
+          </p>
+
+          <h3>2. Demo the real store experience</h3>
+          <p>
+            Instead of showing technical components, I would walk through a real
+            customer scenario.
+          </p>
+          <p>Example:</p>
+          <ul>
+            <li>The customer is buying bathroom tiles</li>
+            <li>The associate opens the tablet</li>
+            <li>The system recommends X, Y, and Z</li>
+            <li>
+              An associate can quickly suggest the add-ons during the
+              conversation
+            </li>
+          </ul>
+          <p>I would focus on:</p>
+          <ul>
+            <li>how fast the recommendation appears,</li>
+            <li>whether it feels natural for the associate,</li>
+            <li>
+              and whether the recommendation is actually useful in a live retail
+              interaction.
+            </li>
+          </ul>
+          <p>
+            I would also avoid technical ML language. Instead of saying: “The
+            model achieved 78% accuracy”, I would say: “In most cases, the
+            system is identifying relevant add-on products that store associates
+            would realistically recommend.”
+          </p>
+
+          <h3>3. Share progress using business-oriented metrics</h3>
+          <p>I would include a few simple readiness indicators, such as:</p>
+          <ul>
+            <li>recommendation response time,</li>
+            <li>
+              percentage of transactions where recommendations are available,
+            </li>
+            <li>associate usability feedback,</li>
+            <li>and early recommendation acceptance rates from testing.</li>
+          </ul>
+          <p>
+            The goal is to show whether we are moving closer to a successful
+            pilot, not just whether engineering tasks were completed.
+          </p>
+
+          <h3>4. End with one clear decision and next steps</h3>
+          <p>I would always close the review with:</p>
+          <ul>
+            <li>what we completed,</li>
+            <li>What happens next,</li>
+            <li>And one decision or input is needed from the stakeholder.</li>
+          </ul>
+          <p>
+            Example: “Next sprint, we plan to pilot this flow in one store.
+            Before that, we need alignment on whether associates should see two
+            recommendations or three, because it directly impacts usability
+            during customer interactions.”
+          </p>
+          <p>
+            Note: The brief treats the Head of Merchandising as the only
+            stakeholder. In practice, I would also want a store manager and at
+            least one associate represented in the room, either in person or
+            through a short video of them using the prototype. The Head of
+            Merchandising makes the investment call, but associates make or
+            break adoption. Getting their voice into the conversation early
+            prevents expensive surprises later.
+          </p>
+        </div>
+      </section>
+
+      <section id="section-2">
+        <h2>SECTION 2: ML Model — Upsell & Cross-sell Engine</h2>
+
+        <div class="question-block" id="q4">
+          <div class="question">
+            4. Walk me through how you would design the recommendation model for
+            in-store associates.
+          </div>
+          <p>
+            The goal is to answer the question: Given what the customer is
+            already buying, what is the most relevant product an associate
+            should recommend right now to increase basket value and help the
+            customer complete their project?
+          </p>
+
+          <h3>Signals I would use:</h3>
+          <p>
+            <strong>1. Co-purchase history (primary signal)</strong><br />
+            This would be the foundation of the model. I want to understand
+            which products are frequently purchased together in the same
+            transaction. For example, customers who buy a drill often buy drill
+            bits, wall anchors, or safety glasses. If two products consistently
+            appear together, they become strong candidates for a recommendation.
+          </p>
+
+          <p>
+            <strong>2. SKU category hierarchy</strong><br />
+            Product categories help the model understand relationships between
+            items and are especially useful for new products with limited sales
+            history. For example, a new drill can inherit patterns from the
+            broader drill or power tools category until enough transaction data
+            is available.
+          </p>
+
+          <p>
+            <strong>3. Current basket context</strong><br />
+            Recommendations should depend on what is already in the basket. If a
+            customer already has a drill and drill bits, recommending more drill
+            bits may not add value. The model should identify the next most
+            relevant complementary item instead.
+          </p>
+
+          <p>
+            <strong>4. Basket value and price tier</strong><br />
+            The recommendation should feel appropriate for the purchase. A
+            customer buying premium tools may be more likely to consider premium
+            accessories, while a customer making a small purchase may respond
+            better to lower-cost add-ons.
+          </p>
+
+          <p>
+            <strong>5. Store-level purchasing patterns</strong><br />
+            Customer behavior can vary by store. A contractor-focused location
+            may have different buying patterns than a DIY-focused store, so I
+            would include store-level trends where possible.
+          </p>
+
+          <p>
+            <strong>6. Seasonality</strong><br />
+            Demand changes throughout the year. Products that are commonly
+            purchased together in spring may differ from those in autumn, so
+            seasonality should be included as a signal.
+          </p>
+
+          <p>
+            <strong>7. Inventory availability</strong><br />
+            Before showing a recommendation, I would apply a stock availability
+            check. There is little value in recommending a product that is not
+            available in that store, and repeated experiences like that can
+            quickly reduce associate trust in the system.
+          </p>
+
+          <h3>Training data</h3>
+          <p>
+            I would use at least 12 months of historical POS transaction data to
+            capture seasonal trends.
+          </p>
+          <p>
+            Each transaction becomes a training example. The model learns
+            patterns from products that were purchased together and estimates
+            the likelihood that a customer buying Product A would also purchase
+            Product B if it were recommended.
+          </p>
+
+          <h3>Handling new products</h3>
+          <p>
+            New SKUs will not have enough transaction history. In those cases, I
+            would use category-level patterns as a fallback. For example, a new
+            drill bit SKU can inherit recommendations from the drill bits
+            category until enough sales data has been collected.
+          </p>
+
+          <h3>Feedback loop</h3>
+          <p>After launch, I would capture:</p>
+          <ul>
+            <li>Recommendations shown</li>
+            <li>Recommendations accepted</li>
+            <li>Recommendations dismissed</li>
+            <li>Resulting purchases</li>
+          </ul>
+          <p>
+            This allows us to continuously improve the model using real
+            associate and customer behavior, not just historical transaction
+            data.
+          </p>
+
+          <h3>MVP approach</h3>
+          <p>
+            For the initial release, I would start with a simple co-purchase and
+            association-rules model. It is fast to implement, easy to explain to
+            business stakeholders, and often delivers strong results. Once we
+            have adoption and interaction data, we can evolve toward a more
+            advanced ranking model that balances relevance, conversion, and
+            commercial impact.
+          </p>
+        </div>
+
+        <div class="question-block" id="q5">
+          <div class="question">
+            5. Model is live. Accuracy is 78%. Associate adoption is 19%. What
+            is the problem?
+          </div>
+          <p>
+            The first thing I would do is separate model performance from
+            product adoption. They are different problems.
+          </p>
+          <p>
+            A model accuracy of 78% does not automatically explain an adoption
+            rate of 19%. The bigger concern here is that most associates are not
+            using the recommendations. Improving the model will not create value
+            if the recommendations are not being used in the first place.
+          </p>
+          <p>
+            Before deciding what to build next, I would focus on understanding
+            why adoption is low.
+          </p>
+          <p>I would look at:</p>
+          <ul>
+            <li>
+              Whether associates are seeing recommendations at the right moment
+              in the customer journey.
+            </li>
+            <li>
+              Whether the recommendations fit naturally into their workflow.
+            </li>
+            <li>Whether associates have been trained on how to use them.</li>
+            <li>
+              Whether store managers are encouraging and monitoring usage.
+            </li>
+            <li>
+              Adoption rates by store and by associate to identify patterns.
+            </li>
+          </ul>
+          <p>
+            I would also spend time on the store floor observing real
+            interactions and speaking directly with associates. A few hours of
+            observation can reveal workflow issues that dashboards often miss.
+          </p>
+          <p>
+            Based on what I would expect to find, my next sprint would focus on
+            adoption improvements rather than model retraining:
+          </p>
+          <ol>
+            <li>
+              Simplify the experience: show one clear recommendation instead of
+              several options to reduce decision-making effort.
+            </li>
+            <li>
+              Improve onboarding and training: provide a short in-app guide that
+              shows associates when and how to use recommendations during
+              customer conversations.
+            </li>
+            <li>
+              Increase manager visibility: give store managers access to
+              adoption metrics so they can coach and reinforce usage.
+            </li>
+            <li>
+              Measure the right behaviors: track recommendation impressions,
+              usage, and resulting purchases to understand where adoption is
+              breaking down.
+            </li>
+          </ol>
+          <p>
+            My hypothesis is that the biggest opportunity is not improving
+            recommendation quality, but making recommendations easier and more
+            natural for associates to use. I would focus the next sprint on
+            validating that hypothesis before investing in additional model
+            improvements.
+          </p>
+        </div>
+
+        <div class="question-block" id="q6">
+          <div class="question">
+            6. How would you structure A/B testing across stores? What is your
+            success metric and why?
+          </div>
+          <p>
+            I would run the A/B test at the store level, not the individual
+            associate level. The biggest reason is contamination risk.
+            Associates often share practices, move between shifts, or work
+            across locations. If some associates in the same store have
+            recommendations and others do not, it becomes difficult to isolate
+            the true impact of the product.
+          </p>
+          <p>
+            I would select a group of similar stores and split them into two
+            groups:
+          </p>
+          <ul>
+            <li>
+              Control group: Associates continue working as they do today
+              without recommendations.
+            </li>
+            <li>
+              Treatment group: Associates receive AI-powered upsell and
+              cross-sell recommendations.
+            </li>
+          </ul>
+          <p>
+            To make the results meaningful, I would try to match stores based on
+            factors such as sales volume, store size, customer profile, and
+            product mix before assigning them to each group.
+          </p>
+          <p>
+            The primary success metric would be average basket size uplift. The
+            purpose of the recommendation engine is to increase the value of
+            each transaction, so this is the clearest measure of business
+            impact.
+          </p>
+          <p>I would also track supporting metrics, including:</p>
+          <ul>
+            <li>Attach rate of recommended products</li>
+            <li>Recommendation acceptance rate</li>
+            <li>Associate adoption rate</li>
+            <li>Revenue per transaction</li>
+            <li>Customer satisfaction, if available</li>
+          </ul>
+          <p>
+            I would run the test long enough (minimum 6-8 weeks) to capture a
+            representative sample of transactions and account for weekly
+            purchasing patterns.
+          </p>
+          <p>
+            At the end of the pilot, I would compare basket size changes between
+            the treatment and control stores rather than looking only at
+            absolute sales growth. This helps isolate the impact of the
+            recommendation engine from external factors such as promotions,
+            seasonality, or local demand changes.
+          </p>
+          <p>
+            The key principle: the goal of the experiment is to prove that
+            recommendations create measurable business value. That is why basket
+            size uplift would be my primary success metric, with adoption and
+            attach rate serving as supporting indicators.
+          </p>
+        </div>
+      </section>
+
+      <section id="section-3">
+        <h2>SECTION 3: Upsell / Cross-sell Category Knowledge</h2>
+
+        <div class="question-block" id="q7">
+          <div class="question">
+            7. What is the difference between a cross-sell and an upsell? Give
+            two examples each.
+          </div>
+          <p>
+            Upsell means recommending a better or more premium version of the
+            item the customer is already planning to buy, upgrade the main item.
+          </p>
+          <p>
+            Cross-sell means recommending additional products that help the
+            customer complete the project, completing the shopping list.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upsell</td>
+                <td>
+                  The customer chooses a basic corded drill, and the associate
+                  recommends a cordless brushless drill kit with better battery
+                  life and accessories. Same need, higher-value product.
+                </td>
+              </tr>
+              <tr>
+                <td>Upsell</td>
+                <td>
+                  The customer selects standard interior paint, and the
+                  associate recommends a premium stain-resistant paint line.
+                  Same project, upgraded quality.
+                </td>
+              </tr>
+              <tr>
+                <td>Cross-sell</td>
+                <td>
+                  Customers buying a drill are also recommended to buy drill
+                  bits, wall anchors, and safety glasses. These are
+                  complementary items needed for the job.
+                </td>
+              </tr>
+              <tr>
+                <td>Cross-sell</td>
+                <td>
+                  Customer purchasing bathroom tiles is also recommended to
+                  purchase grout, tile adhesive, and a tiling kit to complete
+                  the installation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            From a product perspective, the recommendation engine should treat
+            these differently.
+          </p>
+          <p>
+            Cross-sell recommendations are usually easier for associates to
+            position because they help customers complete the project. Upsells
+            often require more explanation around quality, durability, or
+            long-term value.
+          </p>
+          <p>
+            That distinction matters when designing both the recommendation
+            logic and the associate workflow.
+          </p>
+          <p>
+            In this system, I would prioritize cross-sell over upsell initially
+            because it has a more direct impact on basket expansion and attach
+            rate, which is the primary success metric for this product.
+          </p>
+        </div>
+
+        <div class="question-block" id="q8">
+          <div class="question">
+            8. The model keeps recommending high-margin SKUs that do not
+            actually sell together. What caused it?
+          </div>
+          <p>
+            The most likely issue is that the model was trained to optimize for
+            margin too aggressively instead of customer relevance. As a result,
+            the system learned: “Recommend products with high margin” instead
+            of: “Recommend products customers actually buy together.”
+          </p>
+          <p>
+            That creates recommendations that may look commercially attractive
+            on paper but feel unnatural to both associates and customers. This
+            is mainly a model training and ranking problem, not a UI problem.
+          </p>
+
+          <h3>How I would confirm the issue</h3>
+          <p>
+            First, I would compare the recommended SKU pairs against actual
+            co-purchase behavior.
+          </p>
+          <p>
+            For example, if the model frequently recommends a high-margin item,
+            but that item rarely appears in the same basket historically, then
+            the recommendation logic is misaligned with real shopping behavior.
+          </p>
+          <p>
+            I would also review the model feature importance with the ML
+            engineers to check whether the margin is overly influencing the
+            recommendation ranking.
+          </p>
+          <p>
+            A simple re-ranker: take the top 5 relevance candidates, apply a
+            weighted score of 70% relevance + 30% margin, surface the top 1 or
+            2. The weights are adjustable without retraining the base model.
+          </p>
+
+          <h3>What I would change</h3>
+          <h4>1. Re-center the model on relevance</h4>
+          <p>The core recommendation model should primarily optimize for:</p>
+          <ul>
+            <li>co-purchase behavior,</li>
+            <li>basket context,</li>
+            <li>and category relationships.</li>
+          </ul>
+          <p>
+            The first job of the model is to answer: “What is most relevant for
+            this customer right now?”
+          </p>
+
+          <h4>2. Move margin logic into a re-ranking layer</h4>
+          <p>
+            Margin is still important, but it should be applied after relevance
+            scoring.
+          </p>
+          <p>For example:</p>
+          <ul>
+            <li>If two recommendations are equally relevant,</li>
+            <li>the business layer can prioritize the higher-margin option.</li>
+          </ul>
+          <p>
+            This keeps recommendations commercially useful without damaging
+            customer trust.
+          </p>
+
+          <h4>3. Retrain using stronger co-purchase signals</h4>
+          <p>I would retrain the model using:</p>
+          <ul>
+            <li>transaction co-occurrence,</li>
+            <li>SKU hierarchy,</li>
+            <li>and at least 12 months of basket history</li>
+          </ul>
+          <p>to better reflect real project-based shopping behavior.</p>
+
+          <h4>4. Add human validation before release</h4>
+          <p>Before rollout, I would have:</p>
+          <ul>
+            <li>the QA analyst,</li>
+            <li>and a category manager</li>
+          </ul>
+          <p>
+            Review a sample set of recommendations for common-sense validation.
+            This is a lightweight process but helps catch obviously poor
+            recommendations before they reach stores.
+          </p>
+          <p>
+            If associates repeatedly see irrelevant recommendations, they stop
+            trusting the system. Once trust drops, adoption drops, even if the
+            underlying model improves later. That is why recommendation
+            relevance must come before margin optimization.
+          </p>
+        </div>
+      </section>
+
+      <section id="section-4">
+        <h2>SECTION 4: Sizing the Opportunity</h2>
+
+        <div class="question-block" id="q9">
+          <div class="question">
+            9. How would you build a business case for the upsell engine before
+            it goes live?
+          </div>
+
+          <h3>Step 1: Establish the baseline</h3>
+          <p>
+            I start with the current state revenue drivers for a representative
+            store:
+          </p>
+          <ul>
+            <li>
+              Average transactions per store per day: 1000 (to be confirmed with
+              client data)
+            </li>
+            <li>Current average basket size: $85</li>
+            <li>
+              Current attach rate for complementary products: 12% of
+              transactions include an add-on item
+            </li>
+            <li>Average value of an add-on item: $22</li>
+            <li>Gross margin on add-on SKUs: 38%</li>
+          </ul>
+          <p>
+            These numbers give me a baseline. For 1000 transactions per day, 12%
+            attach rate, and a $22 add-on, the current incremental revenue from
+            complementary sales is approximately $2640 per store per day.
+          </p>
+
+          <h3>Step 2: Define the value lever</h3>
+          <p>
+            The recommendation engine changes two behaviors: It increases attach
+            rate, more transactions include an add-on item. It increases the
+            average value of the add-on by surfacing relevant higher-value
+            items.
+          </p>
+
+          <h3>Step 3: The impact model</h3>
+          <p>
+            Incremental annual revenue per store = Transactions per day × days
+            per year × (new attach rate − baseline attach rate) × average add-on
+            value × gross margin
+          </p>
+          <p>Using conservative assumptions:</p>
+          <p>
+            1000 transactions × 365 days × 6% attach rate lift × $22 × 38% =
+            approximately $183,000 gross margin per store per year
+          </p>
+          <p>
+            At 60% associate adoption (a realistic pilot target), that figure
+            becomes approximately $110,000 per store per year net of adoption
+            discount.
+          </p>
+          <p>
+            Across a 50-store estate, the annualized gross margin opportunity is
+            approximately $5.5 million.
+          </p>
+
+          <h3>Step 4: Sensitivity analysis</h3>
+          <p>
+            The single most important variable is adoption rate, not model
+            accuracy. I stress-test accordingly:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Adoption</th>
+                <th>Attach Lift</th>
+                <th>Annual GM per Store</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conservative</td>
+                <td>30%</td>
+                <td>3%</td>
+                <td>~$55K</td>
+              </tr>
+              <tr>
+                <td>Base</td>
+                <td>60%</td>
+                <td>6%</td>
+                <td>~$110K</td>
+              </tr>
+              <tr>
+                <td>Upside</td>
+                <td>80%</td>
+                <td>9%</td>
+                <td>~$220K</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            This table communicates to leadership exactly where the risk sits:
+            in adoption, not in the technology.
+          </p>
+
+          <h3>Step 5: Cost structure</h3>
+          <p>
+            I would also include the cost side to give a complete ROI picture:
+            ML engineering and infrastructure, integration costs, training and
+            rollout, and ongoing model maintenance. Typically for a project of
+            this scope I would estimate $300K to $500K for the initial build and
+            pilot, with a 12-month payback at base case assumptions across a
+            50-store estate.
+          </p>
+
+          <h3>Step 6: Validation before full commitment</h3>
+          <p>
+            Before asking for budget on full rollout, I commit to validating
+            three assumptions in the pilot:
+          </p>
+          <ul>
+            <li>Does adoption reach 50% or above within 8 weeks?</li>
+            <li>
+              Does attach rate lift by at least 4% in treatment stores versus
+              control?
+            </li>
+            <li>
+              Does the lift hold in week 6 and week 8, or does it decay after
+              the novelty effect?
+            </li>
+          </ul>
+          <p>
+            If all three conditions are met, the business case is proven and
+            rollout is justified. If not, we diagnose and iterate before
+            spending on deployment.
+          </p>
+          <p>
+            The business case is only as strong as the pilot design. I treat
+            them as one document, not two.
+          </p>
+        </div>
+
+        <div class="question-block" id="q10">
+          <div class="question">
+            10. Pilot shows 4% lift in basket size across 3 stores over 6 weeks.
+            How do you present this?
+          </div>
+          <p>
+            I present in three parts: what we found, what it means, and what I
+            am recommending we do next.
+          </p>
+          <p>What I say to the Head of Merchandising:</p>
+          <blockquote>
+            "The pilot delivered a 4% lift in average basket size across our
+            three test stores over six weeks. Before I give you the revenue
+            number, I want to be direct about what the data can and cannot tell
+            us at this stage.<br /><br />
+            At three stores and six weeks, the 95% confidence interval on that
+            4% lift is roughly plus or minus 2.5 percentage points. The true
+            effect is somewhere between 1.5% and 6.5%. We have a strong
+            directional signal. We do not yet have proof that this scales.<br /><br />
+            If we apply the midpoint estimate to our full estate: $85 average
+            basket size, 1000 transactions per store per day, 4% lift, 38% gross
+            margin, 50 stores, that is approximately $18.8 million in additional
+            gross margin annually. That number is real, but it is conditional on
+            adoption holding at scale, on the lift being consistent across store
+            formats, and on the effect not decaying after week eight.<br /><br />
+            My recommendation is not to roll out. My recommendation is to expand
+            the test intelligently."
+          </blockquote>
+
+          <h3>What is still unknown:</h3>
+          <ul>
+            <li>
+              Does the lift hold in large-format stores? Our three pilot stores
+              were mid-size with similar customer profiles. Large-format stores
+              have different associate-to-customer ratios and different
+              transaction dynamics.
+            </li>
+            <li>
+              Is the lift concentrated in two or three product categories, or
+              broadly distributed? A category-concentrated result changes the
+              rollout strategy significantly, we may want to optimize the model
+              for those categories before scaling.
+            </li>
+            <li>
+              Does the effect persist beyond week eight? We need to rule out a
+              novelty effect before committing to infrastructure investment.
+            </li>
+            <li>
+              Is there a cannibalization effect? Are customers adding the
+              recommended item but removing something else from the basket? We
+              should check the average item count, not just the basket value.
+            </li>
+          </ul>
+
+          <h3>My recommendation:</h3>
+          <p>
+            Expand to 15 stores across three formats: mid-size, large, and
+            contractor-focused. Run for eight weeks. Before we start, I want us
+            to agree on a pre-committed decision gate: if the expanded pilot
+            shows 3% or greater lift at 90% confidence across all three store
+            formats, we proceed to phased rollout. If it comes in below that
+            threshold, we go back to the associate experience and model design
+            before spending on deployment.
+          </p>
+        </div>
+      </section>
+
+      <section id="section-5">
+        <h2>SECTION 5: From Concept to PRD</h2>
+
+        <div class="question-block" id="q11">
+          <div class="question">
+            11. Write a user story and three acceptance criteria for the
+            associate-facing recommendation feature.
+          </div>
+
+          <h3>User Story</h3>
+          <p>
+            As an in-store associate, I want to see relevant product
+            recommendations on my tablet during a customer transaction, so that
+            I can suggest useful add-on products and increase basket value
+            naturally during the conversation.
+          </p>
+
+          <h4>AC1</h4>
+          <p>
+            Given an associate scans an item into the POS, when the item is
+            added to the transaction, then a product recommendation should
+            appear on the tablet within 2 seconds without interrupting the
+            checkout flow.
+          </p>
+
+          <h4>AC2</h4>
+          <p>
+            Given a recommendation is displayed(1), when the associate views the
+            recommendation(2), the recommended product must share the same
+            project category as the scanned item, as defined in the SKU
+            hierarchy(3).
+          </p>
+
+          <h4>AC3</h4>
+          <p>
+            Given a recommendation is shown (1), when the associate taps “Not
+            Relevant” (2), then the system should immediately display an
+            alternative recommendation and log the feedback for future model
+            improvement (3).
+          </p>
+
+          <p>
+            The acceptance criteria should always be specific and testable so QA
+            can validate them clearly during UAT.
+          </p>
+          <p>
+            Note: the user is always a human, not a system. And every AC must be
+            testable; if a QA engineer cannot run a pass/fail against it in a
+            UAT session, it does not belong in the specification.
+          </p>
+        </div>
+
+        <div class="question-block" id="q12">
+          <div class="question">
+            12. How do you decide what goes into the MVP versus what gets pushed
+            to a later sprint?
+          </div>
+          <p>
+            I would start with the core behavioural hypothesis: “If associates
+            receive relevant recommendations during customer interactions, they
+            will use them and the basket size will increase.”
+          </p>
+          <p>
+            The MVP should be the smallest version of the product that allows us
+            to test that hypothesis with real store behaviour.
+          </p>
+
+          <h3>MVP Features</h3>
+          <p>For the MVP, I would include:</p>
+          <ul>
+            <li>a single recommendation shown after the item scan,</li>
+            <li>basic co-purchase recommendation logic,</li>
+            <li>accept/dismiss feedback capture,</li>
+            <li>in-stock filtering,</li>
+            <li>tablet-based workflow using existing store devices,</li>
+            <li>and simple weekly reporting on basket-size impact.</li>
+          </ul>
+          <p>The goal is to validate:</p>
+          <ol>
+            <li>Do associates use the recommendations?</li>
+            <li>Do customers respond?</li>
+            <li>Does the basket size increase?</li>
+          </ol>
+
+          <h3>Post-MVP Features</h3>
+          <p>I would push the following to later phases:</p>
+          <ul>
+            <li>personalized recommendations,</li>
+            <li>multiple-ranked suggestions,</li>
+            <li>advanced retraining pipelines,</li>
+            <li>real-time dashboards,</li>
+            <li>mobile apps,</li>
+            <li>and deeper analytics.</li>
+          </ul>
+          <p>
+            These features improve scale and sophistication, but they are not
+            required to prove the core value proposition. If the MVP proves the
+            behavioural hypothesis, the later investments become much easier to
+            justify.
+          </p>
+        </div>
+      </section>
+
+      <section id="section-6">
+        <h2>SECTION 6: Inventory Optimization</h2>
+
+        <div class="question-block" id="q13">
+          <div class="question">
+            13. How would an AI layer help category managers decide which SKUs
+            should be on consignment vs direct-purchase terms?
+          </div>
+          <p>
+            The goal of the AI layer is not to automatically change vendor
+            terms. Its role is to help category managers identify SKUs that are
+            likely to generate more value under a different commercial
+            arrangement.
+          </p>
+          <p>
+            I would create a SKU Opportunity Score that combines sales
+            performance, profitability, inventory efficiency, and working
+            capital impact into a single recommendation.
+          </p>
+
+          <h3>Core Inputs</h3>
+          <p>For each SKU, I would evaluate:</p>
+          <ul>
+            <li>Sell-through velocity (units sold per week/month)</li>
+            <li>Gross margin %</li>
+            <li>Margin dollars generated per square foot</li>
+            <li>Inventory turnover</li>
+            <li>Current stock-out frequency</li>
+            <li>Vendor lead time</li>
+            <li>Working capital cost</li>
+            <li>Markdown history</li>
+            <li>Demand stability and seasonality</li>
+            <li>Current vendor term (consignment vs direct purchase)</li>
+          </ul>
+
+          <h3>SKU Opportunity Score</h3>
+          <p>A simplified scoring framework could be:</p>
+          <p>
+            SKU Opportunity Score = A% × Sell-through Velocity Score<br />
+            - B% × Margin Contribution Score<br />
+            - C% × Inventory Turnover Score<br />
+            - D% × Demand Stability Score<br />
+            - E% × Working Capital Risk Score
+          </p>
+
+          <p>
+            The weights can be adjusted over time based on business priorities.
+          </p>
+
+          <p><strong>High Score SKU</strong></p>
+          <ul>
+            <li>Sells consistently</li>
+            <li>Generates strong margins</li>
+            <li>Has predictable demand</li>
+            <li>Turns inventory quickly</li>
+          </ul>
+          <p>
+            Recommendation: Consider moving from consignment to direct purchase
+            to improve margins and strengthen supplier negotiations.
+          </p>
+
+          <p><strong>Low Score SKU</strong></p>
+          <ul>
+            <li>Slow-moving inventory</li>
+            <li>Frequent markdowns</li>
+            <li>Unpredictable demand</li>
+            <li>High carrying cost</li>
+          </ul>
+          <p>
+            Recommendation: Keep on consignment or reduce inventory exposure.
+          </p>
+
+          <p>
+            The AI does not make the decision. It surfaces the recommendation
+            together with the underlying drivers and expected financial impact.
+          </p>
+          <p>
+            For example: "SKU A has an Opportunity Score of 87/100. Based on 12
+            months of sales history, moving from consignment to direct purchase
+            is projected to increase annual gross profit by $42,000 while
+            maintaining acceptable inventory risk."
+          </p>
+          <p>
+            This allows category managers to make faster, more data-driven
+            decisions while keeping commercial ownership with the business team.
+          </p>
+
+          <h3>Success Metrics</h3>
+          <p>I would measure the effectiveness of the solution through:</p>
+          <ul>
+            <li>Gross margin improvement</li>
+            <li>Inventory turnover improvement</li>
+            <li>Reduction in working capital tied up in inventory</li>
+            <li>Reduction in markdown losses</li>
+            <li>Accuracy of AI recommendations after implementation</li>
+            <li>Category manager adoption rate</li>
+          </ul>
+          <p>
+            The objective is not simply to optimize individual SKUs, but to
+            improve the overall profitability and efficiency of the retailer's
+            inventory portfolio.
+          </p>
+        </div>
+
+        <div class="question-block" id="q14">
+          <div class="question">
+            14. What data does the model need, and how do you work with the data
+            engineer to get it?
+          </div>
+          <p>
+            To produce reliable consignment to direct purchase recommendations,
+            the model needs data that explains four things:
+          </p>
+          <ol>
+            <li>How well the SKU sells</li>
+            <li>How profitable it is</li>
+            <li>How much inventory risk does it create</li>
+            <li>What commercial terms exist today</li>
+          </ol>
+
+          <h3>Data Required:</h3>
+          <p>
+            <strong>1. SKU Master Data:</strong> SKU ID, category, sub-category,
+            unit cost, current retail price, vendor ID, shelf dimensions,
+            active/discontinued status. Updated daily.<br />
+            This provides the product attributes needed to analyze performance
+            and group similar products.
+          </p>
+
+          <p>
+            <strong>2. POS Transaction History:</strong> Transaction ID, store
+            ID, date and time, SKU ID, quantity sold, actual sale price (not
+            list price). I need the actual sale price to capture any discounting
+            applied at the register. Updated daily batch.<br />
+            I would request at least 12 months of history to capture seasonality
+            and demand patterns.
+          </p>
+
+          <p>
+            <strong>3. Vendor Terms Data:</strong> SKU ID or vendor ID, current
+            term type (consignment / direct), cost of goods under each term,
+            payment terms, contract renewal date. Updated on the change
+            event.<br />
+            This is critical because the model is ultimately recommending
+            changes to commercial arrangements.
+          </p>
+
+          <p>
+            <strong>4. Warehouse and holding cost:</strong> Average days of
+            supply on hand per store and total, warehouse cost per unit per day,
+            updated weekly.
+          </p>
+
+          <p>
+            <strong>5. Markdown history:</strong> SKU ID, original price,
+            markdown price, markdown date, units sold before and after markdown
+            at each price point. This is the demand unpredictability signal. A
+            product that frequently requires discounts may not be a good
+            candidate for larger inventory commitments.
+          </p>
+
+          <p>
+            <strong>6. Current stock by store:</strong> SKU ID, store ID, units
+            on hand, units on order, expected replenishment date. Updated daily.
+          </p>
+
+          <p>
+            <strong>How I work with the data engineer</strong><br />
+            I share the spec in Sprint 0, before they start building. We agree
+            on the schema together. I do not hand them a document and walk away.
+            We schedule a data quality review session before the ML engineers
+            touch anything. And I flag the known issue upfront: SKU masters at
+            home improvement retailers frequently have duplicates at the vendor
+            variant level. We agree on deduplication logic before the pipeline
+            is built, not after it is already loading bad data into the feature
+            store.
+          </p>
+          <p>
+            With more time, I would produce this as a formal data contract:
+            field-level validation rules, acceptable null rates, SLAs on data
+            freshness, and the expected transformation logic.
+          </p>
+        </div>
+
+        <div class="question-block" id="q15">
+          <div class="question">
+            15. How do the upsell engine and inventory layer interact? Is there
+            a dependency?
+          </div>
+          <p>
+            There is a dependency between the two capabilities, even though they
+            can be built and launched independently. The upsell and cross-sell
+            engine influences what customers buy. If recommendations
+            successfully increase attachment rates for certain products, those
+            products will sell faster, and their demand patterns will change.
+          </p>
+          <p>
+            The inventory optimization layer relies on those same demand signals
+            to make decisions about inventory levels and vendor terms. For
+            example, if the recommendation engine consistently drives sales of
+            drill bits alongside drills, the inventory model should recognize
+            that increased sell-through and incorporate it into future
+            recommendations.
+          </p>
+          <p>
+            In that sense, the recommendation engine becomes a new source of
+            demand, and the inventory optimization layer needs to account for
+            it.
+          </p>
+
+          <h3>How I Would Manage It</h3>
+          <p>
+            From a delivery perspective, I would treat them as two separate
+            workstreams with a shared data dependency. The recommendation engine
+            can be built and validated first because its primary objective is to
+            influence basket size and customer purchasing behavior.
+          </p>
+          <p>
+            The inventory optimization layer can launch independently, but I
+            would design it to consume recommendation-driven sales data once
+            that information becomes available.
+          </p>
+
+          <h3>Backlog Approach</h3>
+          <p>I would prioritize:</p>
+          <ol>
+            <li>Core recommendation engine MVP</li>
+            <li>Recommendation usage and sales attribution tracking</li>
+            <li>Inventory optimization MVP</li>
+            <li>
+              Integration of recommendation-driven demand signals into inventory
+              decisions
+            </li>
+          </ol>
+          <p>
+            A key requirement would be capturing which sales were influenced by
+            recommendations. That allows the inventory model to distinguish
+            between normal demand and demand created by the recommendation
+            engine.
+          </p>
+
+          <h3>Example</h3>
+          <p>
+            If drill bits historically sold 1,000 units per month and the
+            recommendation engine increases sales to 1,300 units per month, the
+            inventory model should understand that part of the increase is
+            driven by recommendation behavior.
+          </p>
+          <p>
+            Without that visibility, the inventory model may incorrectly assume
+            demand has permanently increased and make suboptimal purchasing
+            decisions.
+          </p>
+
+          <h3>Key Principle</h3>
+          <p>
+            The recommendation engine changes customer behavior, and the
+            inventory optimization layer learns from customer behavior. Because
+            of that, they are connected through data, not through direct system
+            dependency.
+          </p>
+          <p>
+            I would build them independently, but ensure the inventory model
+            incorporates recommendation-driven demand signals as the products
+            mature.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+```
